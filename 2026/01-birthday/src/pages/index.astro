@@ -1,0 +1,136 @@
+---
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/inter";
+import "../styles/gift.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const og = Astro.site ? new URL(`${base}og.png`, Astro.site).href : `${base}og.png`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A little something for you</title>
+    <meta name="description" content="Someone made you a birthday surprise. Open it to see." />
+    <meta name="theme-color" content="#fbf5ee" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A little something for you" />
+    <meta property="og:description" content="Someone made you a birthday surprise. Open it to see." />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={`${base}gift.json`} as="fetch" crossorigin="anonymous" />
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- The screen is the top of the gift box. Scrolling unwraps it. -->
+    <main id="slides">
+      <section class="slide s-unbox" id="unbox" data-slide aria-label="A birthday gift. Tap to open it.">
+        <div class="stage" id="stage">
+          <div class="inside">
+            <div class="rays"></div>
+            <div class="halo"></div>
+            <p class="inside-line" id="inside-line"></p>
+            <figure class="pop" id="pop" hidden><img id="pop-img" alt="" /><figcaption id="pop-cap"></figcaption></figure>
+          </div>
+
+          <div class="flaps">
+            <div class="flap short top"><span class="fside out"></span><span class="fside in"></span></div>
+            <div class="flap short bottom"><span class="fside out"></span><span class="fside in"></span></div>
+            <div class="flap long left"><span class="fside out"></span><span class="fside in"></span></div>
+            <div class="flap long right"><span class="fside out"></span><span class="fside in"></span></div>
+          </div>
+
+          <div class="ribbon v a"></div><div class="ribbon v b"></div>
+          <div class="ribbon h a"></div><div class="ribbon h b"></div>
+
+          <div class="bow" id="bow" aria-hidden="true">
+            <svg viewBox="0 0 400 320">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a6"/><stop offset=".45" stop-color="#f2c46b"/><stop offset="1" stop-color="#c98d34"/></linearGradient>
+                <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3a6"/><stop offset=".45" stop-color="#f2c46b"/><stop offset="1" stop-color="#c98d34"/></linearGradient>
+                <radialGradient id="g3" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fdebbd"/><stop offset=".6" stop-color="#eab65a"/><stop offset="1" stop-color="#b9802c"/></radialGradient>
+              </defs>
+              <g class="tail l"><path d="M188 168 L118 300 L146 290 L160 316 L204 176 Z" fill="url(#g1)"/></g>
+              <g class="tail r"><path d="M212 168 L282 300 L254 290 L240 316 L196 176 Z" fill="url(#g2)"/></g>
+              <g class="loop l"><path d="M200 152 C 150 60, 40 40, 30 120 C 22 190, 130 196, 200 158 Z" fill="url(#g1)"/><path d="M190 150 C 150 100, 80 90, 70 128 C 64 160, 130 164, 186 152 Z" fill="#b9802c" opacity=".35"/></g>
+              <g class="loop r"><path d="M200 152 C 250 60, 360 40, 370 120 C 378 190, 270 196, 200 158 Z" fill="url(#g2)"/><path d="M210 150 C 250 100, 320 90, 330 128 C 336 160, 270 164, 214 152 Z" fill="#b9802c" opacity=".35"/></g>
+              <rect class="knot" x="176" y="128" width="48" height="50" rx="16" fill="url(#g3)"/>
+            </svg>
+            <div class="tag" id="tag"><span class="string"></span><span class="card">For <b id="tag-name"></b></span></div>
+          </div>
+          <p class="count" id="count"></p>
+        </div>
+      </section>
+
+      <section class="slide s-hero" id="hero" data-slide>
+        <div class="bits" id="bits" aria-hidden="true"></div>
+        <div class="slide-in wrap">
+          <p class="hb">Happy birthday,</p>
+          <h1 class="name" id="name"></h1>
+          <p class="age" id="age" hidden>Turning <b id="age-n"></b></p>
+          <p class="note" id="note"></p>
+          <p class="from" id="from"></p>
+        </div>
+      </section>
+
+      <section class="slide s-mem" id="memories-section" data-slide hidden>
+        <div class="story" id="story"></div>
+        <div class="story-top" data-anim>
+          <div class="bars" id="bars"></div>
+          <p class="story-title">A few of our <em>favourite</em> moments</p>
+        </div>
+        <div class="story-cap" id="story-cap">
+          <p class="cap-when" id="cap-when"></p>
+          <h2 class="cap-title" id="cap-title"></h2>
+        </div>
+      </section>
+
+      <section class="slide" id="wishes-section" data-slide data-next-text="Read the wishes" hidden>
+        <div class="slide-in wrap">
+          <p class="kicker" data-anim>From your people</p>
+          <h2 class="title" data-anim>Wishes, with <em>love</em></h2>
+          <div class="wishes" id="wishes"></div>
+        </div>
+      </section>
+
+      <section class="slide finale" id="finale" data-slide data-next-text="One last thing">
+        <div class="slide-in wrap">
+          <p class="kicker" data-anim>One last thing</p>
+          <h2 class="title" data-anim>Make a <em>wish</em></h2>
+          <div class="cake-wrap" data-anim aria-label="A birthday cake with three candles">
+            <div class="plate"></div>
+            <div class="tier t1"></div>
+            <div class="tier t2"></div>
+            <div class="candles" id="candles">
+              <button class="candle" type="button" aria-label="Blow out candle"><span class="flame"></span><span class="smoke"></span></button>
+              <button class="candle" type="button" aria-label="Blow out candle"><span class="flame"></span><span class="smoke"></span></button>
+              <button class="candle" type="button" aria-label="Blow out candle"><span class="flame"></span><span class="smoke"></span></button>
+            </div>
+          </div>
+                    <p class="closing" id="closing"></p>
+          <footer>
+            <p id="footer-from"></p>
+            <p id="credit" hidden>Want to make one for someone? <a id="credit-link" target="_blank" rel="noopener">It's free, grab it here</a>.</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <p class="hint out" id="hint" aria-live="polite"><span class="hint-text" id="hint-text">Tap to open</span></p>
+
+    <div id="cursor" aria-hidden="true">
+      <span class="c-dot" id="c-dot"><svg class="c-chev" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg></span>
+    </div>
+
+    <script>
+      import { start } from "../scripts/gift";
+      start();
+    </script>
+  </body>
+</html>

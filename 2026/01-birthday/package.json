@@ -1,0 +1,18 @@
+{
+  "name": "birthday-drop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A digital birthday gift: a 3D gift box, photo memories, wishes from friends and a cake to blow out.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "package": "astro build && cp HOW-TO.txt dist/ && rm -f birthday-gift.zip && cd dist && zip -qr ../birthday-gift.zip . -x '.DS_Store'"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

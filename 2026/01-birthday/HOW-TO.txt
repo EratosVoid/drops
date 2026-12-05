@@ -1,0 +1,25 @@
+MAKE THIS BIRTHDAY GIFT YOURS (about 10 minutes, no coding)
+
+1. Change the words
+   Open gift.json with any text editor (TextEdit on Mac, Notepad on Windows).
+   Replace the sample name, note, captions and wishes with your own.
+   Keep the quote marks and commas exactly where they are.
+
+2. Change the photos
+   Put your photos in the "photos" folder and name them 1.jpg, 2.jpg, 3.jpg and so on,
+   or write your own file names in gift.json.
+   Photos under 1 MB each load fastest on phones.
+   "coverPhoto" is the one that rises out of the box when they open it.
+
+3. Make it wait for the day (optional)
+   Set "birthday" to their date (year-month-day) and "lockUntilBirthday" to true.
+   Until then the gift stays wrapped and shows a countdown.
+
+4. Put it online for free
+   Go to app.netlify.com/drop and drag this whole folder onto the page.
+   Sign up (free) so the link stays online, then copy your link.
+
+5. Send the link. That's it.
+
+Tip: double clicking index.html will not work on your computer. It needs to be online.
+If something looks wrong after an edit, the page shows what to fix in gift.json.

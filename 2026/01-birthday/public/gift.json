@@ -1,0 +1,30 @@
+{
+  "to": "John Doe",
+  "from": "Jane and the gang",
+  "birthday": "2026-12-04",
+  "age": 30,
+  "lockUntilBirthday": false,
+
+  "note": "Thirty years of you, and somehow every one of them made the people around you a little happier. We put together a few of our favourite moments, and a few words from the people who love you. Happy birthday.",
+
+  "coverPhoto": "photos/2.jpg",
+
+  "memories": [
+    { "photo": "photos/1.jpg", "caption": "Where it all started", "when": "1996" },
+    { "photo": "photos/2.jpg", "caption": "Golden hour, golden you", "when": "Beach trip, 2025" },
+    { "photo": "photos/3.jpg", "caption": "The cafe we never leave", "when": "2024" },
+    { "photo": "photos/4.jpg", "caption": "Sunrise, worth the 4am alarm", "when": "Hiking, 2023" },
+    { "photo": "photos/5.jpg", "caption": "Off key and proud of it", "when": "Road trip, 2025" },
+    { "photo": "photos/6.jpg", "caption": "Last year's wish came true", "when": "2025" }
+  ],
+
+  "wishes": [
+    { "name": "Jane", "message": "Happy birthday to the person who answers every 2am call. Love you endlessly." },
+    { "name": "Alex", "message": "Another year of you beating me at every board game. Have the best day!" },
+    { "name": "Mom", "message": "My little boy in the party hat is thirty. So proud of you." },
+    { "name": "Sam", "message": "To more road trips, more bad singing and more sunsets. Happy birthday!" },
+    { "name": "Chris", "message": "You make every ordinary day feel like a holiday. Here's to your best year yet." }
+  ],
+
+  "closing": "Here's to your best year yet."
+}
