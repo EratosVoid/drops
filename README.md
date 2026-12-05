@@ -12,4 +12,6 @@ put it online for free. No sign-ups, no paywalls.
 New drops land in `YEAR/NN-name`. Each drop also has a ready-to-use download on the
 [releases page](https://github.com/EratosVoid/drops/releases).
 
+Want the next one in your inbox? [Sign up here](https://aneeshmbhat.com/drops#subscribe).
+
 Made by [Aneesh M Bhat](https://aneeshmbhat.com). MIT licensed, use them for anything.
